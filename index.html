@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8b2f22">
+<title>Kedai Mba Ana</title>
+<style>
+:root{--red:#8b2f22;--red2:#b74732;--cream:#fff8ef;--ink:#30251f;--muted:#786b63;--green:#218653}
+*{box-sizing:border-box}body{margin:0;background:#f5eee6;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#70251c,#aa4931);color:#fff;padding:26px 18px 30px;border-radius:0 0 25px 25px}
+.head{max-width:850px;margin:auto}.brand{font-size:12px;letter-spacing:2px;opacity:.85;font-weight:700}.title{font-size:30px;font-weight:850;margin:5px 0}.sub{font-size:14px;opacity:.9}
+main{max-width:850px;margin:18px auto;padding:0 14px 40px}.section-title{font-size:19px;font-weight:800;margin:22px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#fff;border-radius:17px;padding:14px;box-shadow:0 4px 18px #53301a0c;border:1px solid #eadfd4}
+.food-emoji{height:86px;border-radius:12px;background:linear-gradient(135deg,#fff0df,#f8dfc8);display:grid;place-items:center;font-size:48px;margin-bottom:11px}
+.food-name{font-weight:800;font-size:16px}.price{color:var(--red2);font-weight:850;margin:3px 0 11px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin:9px 0 5px}
+select,input,textarea{width:100%;border:1px solid #ded2c7;border-radius:10px;background:#fff;padding:10px;font:inherit;color:var(--ink);outline:none}
+select:focus,input:focus,textarea:focus{border-color:var(--red2)}
+button{border:0;border-radius:11px;padding:11px 13px;font-weight:800;font:inherit;cursor:pointer}
+.add{background:var(--red);color:#fff;width:100%;margin-top:12px}.add:active,.checkout:active{transform:scale(.98)}
+.cart{background:#fff;border:1px solid #eadfd4;border-radius:17px;padding:15px;box-shadow:0 4px 18px #53301a0c}
+.empty{color:var(--muted);font-size:14px;padding:8px 0}
+.cart-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #f0e8e0;font-size:14px}
+.cart-row:last-of-type{border-bottom:0}.item-info{min-width:0}.item-info strong{display:block}.item-info small{color:var(--muted)}
+.remove{background:#f8e8e4;color:#9b3527;padding:6px 9px;font-size:12px;align-self:center}
+.total{display:flex;justify-content:space-between;border-top:1px dashed #d9c9bc;margin-top:10px;padding-top:14px;font-weight:850;font-size:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checkout{background:var(--green);color:white;width:100%;margin-top:14px;padding:14px}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:9px 2px}
+.settings{margin-top:18px;background:#fff;border:1px solid #eadfd4;border-radius:15px;padding:14px}
+.settings summary{font-weight:800;cursor:pointer}.settings p{font-size:12px;color:var(--muted);line-height:1.5}
+.notice{display:none;background:#fff0d9;color:#704a13;padding:10px 12px;border-radius:10px;font-size:13px;margin-top:10px}
+footer{text-align:center;color:#8a7a70;font-size:12px;padding:8px}
+@media(max-width:480px){.grid{gap:9px}.card{padding:11px}.food-emoji{height:76px;font-size:42px}.form-grid{grid-template-columns:1fr}.title{font-size:27px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand">SELAMAT DATANG DI</div><div class="title">KEDAI MBA ANA</div><div class="sub">Jajan enak, harga bersahabat ❤️</div></div></header>
+<main>
+  <div class="section-title">🍢 Pilih Menu</div>
+  <div class="grid">
+    <section class="card">
+      <div class="food-emoji">🍡</div><div class="food-name">Bakso Bakar</div><div class="price">Rp1.000 <span style="font-size:12px;color:#786b63;font-weight:500">/ tusuk</span></div>
+      <label>Level pedas</label><select id="spicy-bakso"><option>Level 0 - Tidak pedas</option><option>Level 1 - Sedikit pedas</option><option>Level 2 - Sedang</option><option>Level 3 - Pedas</option><option>Level 4 - Sangat pedas</option><option>Level 5 - Extra pedas</option></select>
+      <label>Jumlah tusuk</label><input id="qty-bakso" type="number" min="1" value="1">
+      <button class="add" onclick="addItem('Bakso Bakar',1000,'tusuk','spicy-bakso','qty-bakso')">Tambah ke keranjang</button>
+    </section>
+    <section class="card">
+      <div class="food-emoji">🌭</div><div class="food-name">Sosis Bakar</div><div class="price">Rp1.000 <span style="font-size:12px;color:#786b63;font-weight:500">/ tusuk</span></div>
+      <label>Level pedas</label><select id="spicy-sosis"><option>Level 0 - Tidak pedas</option><option>Level 1 - Sedikit pedas</option><option>Level 2 - Sedang</option><option>Level 3 - Pedas</option><option>Level 4 - Sangat pedas</option><option>Level 5 - Extra pedas</option></select>
+      <label>Jumlah tusuk</label><input id="qty-sosis" type="number" min="1" value="1">
+      <button class="add" onclick="addItem('Sosis Bakar',1000,'tusuk','spicy-sosis','qty-sosis')">Tambah ke keranjang</button>
+    </section>
+    <section class="card">
+      <div class="food-emoji">🍢</div><div class="food-name">Sate Ayam</div><div class="price">Rp10.000 <span style="font-size:12px;color:#786b63;font-weight:500">/ porsi</span></div>
+      <label>Level pedas</label><select id="spicy-sate"><option>Level 0 - Tidak pedas</option><option>Level 1 - Sedikit pedas</option><option>Level 2 - Sedang</option><option>Level 3 - Pedas</option><option>Level 4 - Sangat pedas</option><option>Level 5 - Extra pedas</option></select>
+      <label>Jumlah porsi</label><input id="qty-sate" type="number" min="1" value="1">
+      <button class="add" onclick="addItem('Sate Ayam',10000,'porsi','spicy-sate','qty-sate')">Tambah ke keranjang</button>
+    </section>
+    <section class="card">
+      <div class="food-emoji">🥤</div><div class="food-name">Pop Ice</div><div class="price">Rp6.000 <span style="font-size:12px;color:#786b63;font-weight:500">/ cup</span></div>
+      <label>Varian rasa</label><input id="flavor-pop" type="text" placeholder="Contoh: Cokelat, mangga...">
+      <label>Jumlah cup</label><input id="qty-pop" type="number" min="1" value="1">
+      <button class="add" onclick="addPop()">Tambah ke keranjang</button>
+    </section>
+  </div>
+
+  <div class="section-title">🛒 Keranjang Pesanan</div>
+  <section class="cart">
+    <div id="cart-list" class="empty">Keranjang masih kosong. Silakan pilih menu di atas.</div>
+    <div class="total"><span>Total</span><span id="total">Rp0</span></div>
+  </section>
+
+  <div class="section-title">📝 Data Pemesan</div>
+  <section class="cart">
+    <label>Nama pembeli</label><input id="buyer" placeholder="Masukkan nama pembeli">
+    <label>Catatan pesanan (opsional)</label><textarea id="note" rows="2" placeholder="Contoh: saus dipisah..."></textarea>
+    <button class="checkout" onclick="checkout()">Pesan melalui WhatsApp</button>
+    <div id="notice" class="notice"></div>
+    <div class="hint">Untuk percobaan, isi nomor WhatsApp Kedai Mba Ana melalui bagian pengaturan di bawah. Nomor hanya disimpan di browser HP ini.</div>
+  </section>
+
+  <details class="settings">
+    <summary>⚙️ Pengaturan nomor WhatsApp kedai</summary>
+    <p>Masukkan nomor WhatsApp pemilik dengan kode negara 62. Contoh: 6281234567890 (tanpa tanda + atau angka 0 di depan).</p>
+    <label>Nomor WhatsApp pemilik</label><input id="wa-number" inputmode="numeric" placeholder="Contoh: 6281234567890">
+    <button class="add" onclick="saveNumber()">Simpan nomor</button>
+    <p id="saved-msg"></p>
+  </details>
+  <footer>© Kedai Mba Ana · Demo pemesanan</footer>
+</main>
+<script>
+let cart=[];
+const rupiah=n=>'Rp'+n.toLocaleString('id-ID');
+function addItem(name,price,unit,spicyId,qtyId){
+ const qty=parseInt(document.getElementById(qtyId).value,10);
+ if(!Number.isInteger(qty)||qty<1){alert('Jumlah minimal 1.');return;}
+ const spicy=document.getElementById(spicyId).value;
+ cart.push({name,price,unit,qty,detail:spicy});
+ render();
+}
+function addPop(){
+ const flavor=document.getElementById('flavor-pop').value.trim();
+ const qty=parseInt(document.getElementById('qty-pop').value,10);
+ if(!flavor){alert('Silakan tulis varian rasa Pop Ice.');return;}
+ if(!Number.isInteger(qty)||qty<1){alert('Jumlah minimal 1.');return;}
+ cart.push({name:'Pop Ice',price:6000,unit:'cup',qty,detail:'Rasa: '+flavor});
+ render();
+}
+function render(){
+ const el=document.getElementById('cart-list');
+ if(!cart.length){el.className='empty';el.textContent='Keranjang masih kosong. Silakan pilih menu di atas.';}
+ else{
+  el.className='';
+  el.innerHTML=cart.map((x,i)=>`<div class="cart-row"><div class="item-info"><strong>${escapeHtml(x.name)} × ${x.qty} ${x.unit}</strong><small>${escapeHtml(x.detail)} · ${rupiah(x.price*x.qty)}</small></div><button class="remove" onclick="removeItem(${i})">Hapus</button></div>`).join('');
+ }
+ document.getElementById('total').textContent=rupiah(cart.reduce((s,x)=>s+x.price*x.qty,0));
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function removeItem(i){cart.splice(i,1);render();}
+function saveNumber(){
+ let n=document.getElementById('wa-number').value.replace(/\D/g,'');
+ if(n.startsWith('0'))n='62'+n.slice(1);
+ if(!n.startsWith('62')||n.length<10){alert('Periksa nomor. Gunakan format 62xxxxxxxxxx.');return;}
+ document.getElementById('wa-number').value=n;
+ localStorage.setItem('kedaiMbaAnaWA',n);
+ document.getElementById('saved-msg').textContent='Nomor WhatsApp tersimpan di browser ini.';
+}
+function checkout(){
+ const notice=document.getElementById('notice');
+ if(!cart.length){notice.style.display='block';notice.textContent='Keranjang masih kosong. Tambahkan menu terlebih dahulu.';return;}
+ const buyer=document.getElementById('buyer').value.trim();
+ if(!buyer){notice.style.display='block';notice.textContent='Isi nama pembeli terlebih dahulu.';return;}
+ const wa=localStorage.getItem('kedaiMbaAnaWA')||document.getElementById('wa-number').value.replace(/\D/g,'');
+ if(!wa){notice.style.display='block';notice.textContent='Nomor WhatsApp kedai belum diatur. Buka Pengaturan nomor WhatsApp kedai.';return;}
+ let lines=cart.map((x,i)=>`${i+1}. ${x.name} (${x.qty} ${x.unit})\n   ${x.detail}\n   ${rupiah(x.price*x.qty)}`);
+ const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ const note=document.getElementById('note').value.trim();
+ const msg=`Halo Kedai Mba Ana, saya ingin memesan:\n\nNama: ${buyer}\n\n${lines.join('\n\n')}\n\nTOTAL: ${rupiah(total)}${note?'\n\nCatatan: '+note:''}\n\nMohon konfirmasi pesanannya. Terima kasih.`;
+ window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(msg),'_blank');
+}
+const saved=localStorage.getItem('kedaiMbaAnaWA');if(saved)document.getElementById('wa-number').value=saved;
+</script>
+</body>
+</html>
